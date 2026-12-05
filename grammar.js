@@ -28,8 +28,8 @@ module.exports = grammar({
 
     _content: ($) =>
       seq(
-        // NOTE: `/ {7,}/` doesn't work?
-        / {7} */,
+        // Both mandoc (five spaces) and groff (seven) can indent body text further.
+        / {5} */,
         choice(
           $.reference,
           token(prec(-1, /\S+/)),
@@ -39,10 +39,10 @@ module.exports = grammar({
       ),
 
     section_heading: ($) =>
-      seq(
+      prec.right(seq(
         alias(LINE_CONTENT, $.section_title),
-        repeat(choice($.block, $.subsection_heading, $.option_section)),
-      ),
+        repeat(choice($.block, $.subsection_heading, $.option_section, NEWLINE)),
+      )),
 
     subsection_heading: ($) =>
       prec.right(
@@ -60,7 +60,7 @@ module.exports = grammar({
     option_section: ($) =>
       prec.right(seq(
         alias(
-          / {7}([-+]\S+( +[A-Z]+| +<\S+>)?, +)*[-+]\S+( +[A-Z]+\s*\r?\n| +<\S+>\s*\r?\n)?/,
+          /(?: {5}| {7})([-+]\S+( +[^\s,]+)?, +)*[-+]\S+( +[A-Z]+\s*\r?\n| +<\S+>\s*\r?\n)?/,
           $.option,
         ),
         optional(ANYTHING),
