@@ -264,3 +264,47 @@ Linux man-pages 6.06              2023-10-31                           wait(2)
       (reference)
       (reference)))
   (footer))
+
+================================================================================
+mandoc indentation, option lists and inline descriptions
+================================================================================
+LIST(1)                     General Commands Manual                    LIST(1)
+
+NAME
+     list – list matching entries
+
+OPTIONS
+     -q, --quiet      Quiet.
+
+     -p dir, --path=dir
+             Use dir for the search.
+
+     -v      Verbose.
+
+SEE ALSO
+     sort(1), uniq(1)
+
+Darwin                         January 1, 2025                          Darwin
+
+--------------------------------------------------------------------------------
+
+(manual
+  (title)
+  (section_heading
+    (section_title)
+    (block))
+  (section_heading
+    (section_title)
+    (option_section
+      (option))
+    (option_section
+      (option)
+      (block))
+    (option_section
+      (option)))
+  (section_heading
+    (section_title)
+    (block
+      (reference)
+      (reference)))
+  (footer))
